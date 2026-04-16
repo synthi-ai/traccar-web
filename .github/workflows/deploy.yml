@@ -3,11 +3,11 @@ name: CI/CD — Build, Push & Deploy
 on:
   push:
     branches:
-      - main
+      - master
       - deploy
   pull_request:
     branches:
-      - main
+      - master
   workflow_dispatch:
     inputs:
       force_deploy:
@@ -24,7 +24,7 @@ env:
   VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
   DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/traccar-web' }}
 
-# Eviter les runs parallèles sur la même branche (annule le précédent)
+# Éviter les runs parallèles sur la même branche (annule le précédent)
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -111,7 +111,8 @@ jobs:
       github.event_name == 'workflow_dispatch'
     environment:
       name: production
-      url: ${{ secrets.APP_URL }}
+      # url supprimée → secrets non autorisés dans environment.url (erreur GitHub)
+      # L'URL est déjà affichée dans le Deployment summary
 
     steps:
       - name: Checkout
